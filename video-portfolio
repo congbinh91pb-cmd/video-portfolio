@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Video Portfolio Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #0b0f14;
+  color: white;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 340px;
+  background: #121826;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* CATEGORY */
+.category {
+  margin-bottom: 15px;
+}
+
+.category-title {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 6px;
+  background: rgba(0,229,255,0.15);
+  color: #00e5ff;
+  font-weight: bold;
+  user-select: none;
+}
+
+.category-title:hover {
+  background: rgba(0,229,255,0.3);
+}
+
+/* VIDEO LIST */
+.video-list {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  margin-left: 10px;
+}
+
+.category.open .video-list {
+  max-height: 500px;
+}
+
+.video-item {
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+}
+
+.video-item:hover {
+  background: rgba(0,229,255,0.25);
+}
+
+.video-item.active {
+  background: rgba(0,229,255,0.45);
+}
+
+/* VIDEO CENTER */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+}
+
+video {
+  width: 85%;
+  max-height: 85%;
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(0,229,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- GIỚI THIỆU -->
+    <div class="category open">
+      <div class="category-title" onclick="toggleCategory(this)">
+        🎬 Giới thiệu
+      </div>
+      <div class="video-list">
+        <div class="video-item active" onclick="playVideo(this, 'demo_1.mp4')">Demo 1</div>
+        <div class="video-item" onclick="playVideo(this, 'demo_2.mp4')">Demo 2</div>
+        <div class="video-item" onclick="playVideo(this, 'demo_3.mp4')">Demo 3</div>
+      </div>
+    </div>
+
+    <!-- SẢN PHẨM -->
+    <div class="category">
+      <div class="category-title" onclick="toggleCategory(this)">
+        📦 Sản phẩm
+      </div>
+      <div class="video-list">
+        <div class="video-item" onclick="playVideo(this, 'product_1.mp4')">Sản phẩm 1</div>
+        <div class="video-item" onclick="playVideo(this, 'product_2.mp4')">Sản phẩm 2</div>
+        <div class="video-item" onclick="playVideo(this, 'product_3.mp4')">Sản phẩm 3</div>
+      </div>
+    </div>
+
+    <!-- QUẢNG CÁO -->
+    <div class="category">
+      <div class="category-title" onclick="toggleCategory(this)">
+        📢 Quảng cáo
+      </div>
+      <div class="video-list">
+        <div class="video-item" onclick="playVideo(this, 'ads_1.mp4')">Ads 1</div>
+        <div class="video-item" onclick="playVideo(this, 'ads_2.mp4')">Ads 2</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VIDEO TRUNG TÂM -->
+  <div class="main">
+    <video id="videoPlayer" controls autoplay>
+      <source src="demo_1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+<script>
+function playVideo(element, file) {
+  const video = document.getElementById("videoPlayer");
+  video.src = file;
+  video.load();
+  video.play();
+
+  document.querySelectorAll('.video-item').forEach(item => {
+    item.classList.remove('active');
+  });
+  element.classList.add('active');
+}
+
+function toggleCategory(title) {
+  const category = title.parentElement;
+  category.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
